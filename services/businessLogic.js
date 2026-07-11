@@ -5,6 +5,9 @@
 
 import { STADIUM_DATA } from '../data/stadiumData.js';
 
+// Cache static lookup references to prevent redundant searches
+const CAR_TRANSIT_OPTION = STADIUM_DATA.transitOptions.find(t => t.id === 'car');
+
 export const businessLogic = {
   /**
    * Safe inputs validator (prevents script injection, restricts character sets)
@@ -40,12 +43,11 @@ export const businessLogic = {
    */
   calculateSustainabilityImpact(transitId) {
     const transit = STADIUM_DATA.transitOptions.find(t => t.id === transitId);
-    const carTransit = STADIUM_DATA.transitOptions.find(t => t.id === 'car');
     if (!transit) {
       return { emissions: 0, savings: 0 };
     }
     const emissions = transit.carbonEmissionsKg;
-    const savings = Math.max(0, carTransit.carbonEmissionsKg - emissions);
+    const savings = Math.max(0, (CAR_TRANSIT_OPTION ? CAR_TRANSIT_OPTION.carbonEmissionsKg : 2.40) - emissions);
     return {
       emissions: parseFloat(emissions.toFixed(2)),
       savings: parseFloat(savings.toFixed(2))

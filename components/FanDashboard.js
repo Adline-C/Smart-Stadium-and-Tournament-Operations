@@ -110,6 +110,23 @@ export function renderFanDashboard(container) {
   facGrid.setAttribute('class', 'grid');
   facGrid.setAttribute('style', 'grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 10px;');
 
+  // Helper to build list items uniformly
+  const createFacilityListItem = (name, statusText, badgeClass) => {
+    const li = document.createElement('li');
+    li.setAttribute('style', 'display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-color);');
+    
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = name;
+    li.appendChild(nameSpan);
+
+    const infoSpan = document.createElement('span');
+    infoSpan.setAttribute('class', badgeClass);
+    infoSpan.textContent = statusText;
+    li.appendChild(infoSpan);
+    
+    return li;
+  };
+
   // Gates List
   const gatesDiv = document.createElement('div');
   const gateHeader = document.createElement('h4');
@@ -119,19 +136,8 @@ export function renderFanDashboard(container) {
   const gateList = document.createElement('ul');
   gateList.setAttribute('style', 'list-style: none; margin-top: 10px;');
   STADIUM_DATA.gates.forEach(gate => {
-    const li = document.createElement('li');
-    li.setAttribute('style', 'display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-color);');
-    
-    const nameSpan = document.createElement('span');
-    nameSpan.textContent = gate.name;
-    li.appendChild(nameSpan);
-
-    const infoSpan = document.createElement('span');
     const badgeClass = gate.congestion === 'Green' ? 'badge badge-green' : (gate.congestion === 'Yellow' ? 'badge badge-yellow' : 'badge badge-red');
-    infoSpan.setAttribute('class', badgeClass);
-    infoSpan.textContent = `${gate.waitTimeMinutes} mins (${gate.status})`;
-    li.appendChild(infoSpan);
-    
+    const li = createFacilityListItem(gate.name, `${gate.waitTimeMinutes} mins (${gate.status})`, badgeClass);
     gateList.appendChild(li);
   });
   gatesDiv.appendChild(gateList);
@@ -146,19 +152,9 @@ export function renderFanDashboard(container) {
   const restroomList = document.createElement('ul');
   restroomList.setAttribute('style', 'list-style: none; margin-top: 10px;');
   STADIUM_DATA.restrooms.forEach(restroom => {
-    const li = document.createElement('li');
-    li.setAttribute('style', 'display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-color);');
-    
-    const nameSpan = document.createElement('span');
-    nameSpan.textContent = restroom.name;
-    li.appendChild(nameSpan);
-
-    const infoSpan = document.createElement('span');
     const badgeClass = restroom.congestion === 'Green' ? 'badge badge-green' : (restroom.congestion === 'Yellow' ? 'badge badge-yellow' : 'badge badge-red');
-    infoSpan.setAttribute('class', badgeClass);
-    infoSpan.textContent = restroom.status === 'Maintenance' ? 'Maintenance' : `${restroom.waitTimeMinutes} mins`;
-    li.appendChild(infoSpan);
-
+    const statusText = restroom.status === 'Maintenance' ? 'Maintenance' : `${restroom.waitTimeMinutes} mins`;
+    const li = createFacilityListItem(restroom.name, statusText, badgeClass);
     restroomList.appendChild(li);
   });
   restroomsDiv.appendChild(restroomList);
@@ -173,19 +169,8 @@ export function renderFanDashboard(container) {
   const foodList = document.createElement('ul');
   foodList.setAttribute('style', 'list-style: none; margin-top: 10px;');
   STADIUM_DATA.foodCourts.forEach(food => {
-    const li = document.createElement('li');
-    li.setAttribute('style', 'display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-color);');
-    
-    const nameSpan = document.createElement('span');
-    nameSpan.textContent = food.name;
-    li.appendChild(nameSpan);
-
-    const infoSpan = document.createElement('span');
     const badgeClass = food.crowdLevel === 'Low' ? 'badge badge-green' : (food.crowdLevel === 'Medium' ? 'badge badge-yellow' : 'badge badge-red');
-    infoSpan.setAttribute('class', badgeClass);
-    infoSpan.textContent = `${food.waitTimeMinutes} mins`;
-    li.appendChild(infoSpan);
-
+    const li = createFacilityListItem(food.name, `${food.waitTimeMinutes} mins`, badgeClass);
     foodList.appendChild(li);
   });
   foodDiv.appendChild(foodList);
