@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-07-19
+
+### Optimized
+- Improved **Problem Statement Alignment** by explicitly labeling AI generated responses with their corresponding challenge objectives (e.g. Navigation, Sustainability, Decision Support).
+- Improved **Efficiency** by shifting eager module imports to dynamic dynamic imports.
+- Cached DOM querying nodes in `app.js` to reduce memory and CPU thrashing.
+- Added direct Challenge Objective Mapping in `README.md`.
+
 ## [1.0.0] - 2026-07-10
 
 ### Added

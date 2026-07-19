@@ -12,6 +12,19 @@
 - **WCAG 2.1 AA Compliance**: Keyboard navigation, high contrast mode, text size sizing, and ARIA live regions.
 - **Security Protections**: Input sanitization, HTML escaping, and strict prompt sandboxing.
 
+## Challenge Objective Mapping
+
+| Challenge Requirement | Implemented Feature |
+| :--- | :--- |
+| **Navigation** | AI Route & Gate Assistant (Fan Dashboard) |
+| **Crowd Management** | Live Congestion Heatmaps & Crowd Flow Indicators (Fan/Staff Dashboards) |
+| **Accessibility** | Accessible Route Planner, level-entry gates, and high contrast settings (Fan Dashboard / Header) |
+| **Transportation** | Smart Transit Advisor & Wait-Time Indicators (Fan Dashboard) |
+| **Sustainability** | Carbon-Aware Travel carbon footprints & CO2 savings calculator (Fan Dashboard) |
+| **Multilingual Assistance** | Real-time translation between English, Español, and Français (Header / Translations) |
+| **Operational Intelligence** | Executive Summary insights generator and SVG resource trend graphs (Organizer Dashboard) |
+| **Real-time Decision Support** | AI diagnostics recommendation actions (Staff Dashboard) |
+
 ## Local Development
 
 Start a local server to view the application in your browser:
